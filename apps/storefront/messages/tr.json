@@ -271,7 +271,7 @@
       },
       "intro": {
         "label": "ARION açılışı",
-        "scroll": "Kaydır"
+        "skip": "Geç"
       }
     }
   },

@@ -3,7 +3,7 @@ import { hasLocale } from "next-intl"
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import Image from "next/image"
-import { IntroReveal } from "@/components/home/intro-reveal"
+import { IntroSplash } from "@/components/home/intro-splash"
 import { SplitHero } from "@/components/home/split-hero"
 import { ProductCard } from "@/components/shop/product-card"
 import { ScoreDial } from "@/components/fit/score-dial"
@@ -97,11 +97,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* ── İlk açılış: ARION yazısı → kaydırmayla oynayan beyaz ARION atı; video bitince kaldırılır (DECISIONS #102) ── */}
-      <IntroReveal
-        image="/scenes/intro-horse-poster.webp"
+      {/* ── İlk açılış: ARION yazısı → kendi kendine oynayan beyaz ARION atı; sona doğru silinerek kaybolur (DECISIONS #104) ── */}
+      <IntroSplash
         video="/scenes/intro-horse.mp4"
-        scrollHint={tk("intro.scroll")}
+        poster="/scenes/intro-horse-poster.webp"
+        skipLabel={tk("intro.skip")}
         label={tk("intro.label")}
       />
 
