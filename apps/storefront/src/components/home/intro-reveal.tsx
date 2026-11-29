@@ -146,7 +146,16 @@ export function IntroReveal({
   return (
     <section ref={ref} aria-label={label} className="relative -mt-[76px]" style={{ height: reduced ? "100svh" : "420svh" }} data-testid="intro-reveal">
       <div className="sticky top-0 h-svh overflow-hidden bg-void">
-        <div className="absolute inset-0" style={{ transform: `scale(${imageScale})` }} aria-hidden="true">
+        <div
+          className="absolute inset-0"
+          style={{
+            transform: `scale(${imageScale})`,
+            // Sona doğru video silinerek kaybolur (DECISIONS #103)
+            opacity: reduced ? 1 : 1 - smooth(0.84, 0.985, p),
+            filter: reduced ? undefined : `blur(${smooth(0.84, 0.985, p) * 12}px)`,
+          }}
+          aria-hidden="true"
+        >
           {frames?.length && !reduced ? (
             frames.map((src, i) => (
               <div key={src} className="absolute inset-0" style={{ opacity: frameOpacity(i) }}>
