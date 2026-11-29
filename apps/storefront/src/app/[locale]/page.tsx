@@ -97,11 +97,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* ── Giriş: altın ARION yazısı kaydırdıkça dörtnala koşan beyaz ARION atına (kaydırmalı video) açılır (DECISIONS #099) ── */}
+      {/* ── İlk açılış: ARION yazısı → kaydırmayla oynayan beyaz ARION atı; video bitince kaldırılır (DECISIONS #102) ── */}
       <IntroReveal
         image="/scenes/intro-horse-poster.webp"
         video="/scenes/intro-horse.mp4"
-        tagline={tk("intro.tagline")}
         scrollHint={tk("intro.scroll")}
         label={tk("intro.label")}
       />
