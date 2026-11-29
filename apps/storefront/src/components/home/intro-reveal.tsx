@@ -29,6 +29,25 @@ export function IntroReveal({
   const videoRef = useRef<HTMLVideoElement>(null)
   const [p, setP] = useState(0)
   const [reduced, setReduced] = useState(false)
+  // Sunucu bayt aralığı (Range) desteklemese de ileri-geri sarılabilsin diye video bellekten (blob) oynatılır
+  const [videoSrc, setVideoSrc] = useState<string | null>(null)
+  useEffect(() => {
+    if (!video || reduced) return
+    let url: string | null = null
+    let cancelled = false
+    fetch(video)
+      .then((r) => r.blob())
+      .then((b) => {
+        if (cancelled) return
+        url = URL.createObjectURL(b)
+        setVideoSrc(url)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [video, reduced])
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -57,7 +76,7 @@ export function IntroReveal({
     const v = videoRef.current
     if (!v || reduced || !Number.isFinite(v.duration) || v.duration <= 0) return
     v.currentTime = Math.min(v.duration - 0.05, Math.max(0, (p - 0.05) / 0.95) * v.duration)
-  }, [p, reduced])
+  }, [p, reduced, videoSrc])
 
   const smooth = (a: number, b: number, x: number) => {
     const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
@@ -103,7 +122,7 @@ export function IntroReveal({
           ) : video && !reduced ? (
             <video
               ref={videoRef}
-              src={video}
+              src={videoSrc ?? undefined}
               poster={image}
               muted
               playsInline

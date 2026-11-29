@@ -97,10 +97,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* ── Giriş: altın ARION yazısı kaydırdıkça dörtnala koşan ARION atına açılır (DECISIONS #099) ── */}
+      {/* ── Giriş: altın ARION yazısı kaydırdıkça dörtnala koşan beyaz ARION atına (kaydırmalı video) açılır (DECISIONS #099) ── */}
       <IntroReveal
-        image="/scenes/intro-horse-3.webp"
-        frames={[1, 2, 3, 4].map((i) => `/scenes/intro-horse-${i}.webp`)} tagline={tk("intro.tagline")} scrollHint={tk("intro.scroll")} label={tk("intro.label")} />
+        image="/scenes/intro-horse-poster.webp"
+        video="/scenes/intro-horse.mp4"
+        tagline={tk("intro.tagline")}
+        scrollHint={tk("intro.scroll")}
+        label={tk("intro.label")}
+      />
 
       {/* ── Açılış: Kadın | Erkek (üzerine gelinen taraf büyür, DECISIONS #078) ── */}
       <SplitHero
