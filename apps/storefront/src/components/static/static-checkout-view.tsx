@@ -12,6 +12,20 @@ import { DiscountBox, OrderSummary, subtotalOf, useDiscount, useMoney, useStatic
 type Step = 1 | 2 | 3
 const SHIPPING = { standard: 0, express: 149 } as const
 type Shipping = keyof typeof SHIPPING
+/** Kargo firmaları: logo yok (CLAUDE.md: başka markaların logosu kullanılmaz), yalnızca ad ve kendi rozetimiz */
+const CARRIERS = ["yurtici", "aras", "mng", "ptt"] as const
+type Carrier = (typeof CARRIERS)[number]
+const CARRIER_NAMES: Record<Carrier, string> = { yurtici: "Yurtiçi Kargo", aras: "Aras Kargo", mng: "MNG Kargo", ptt: "PTT Kargo" }
+/** Kart programları ve demo taksit oranları (vade farkı, toplam üzerine) */
+const CARD_PROGRAMS = ["Bonus", "World", "Maximum", "Axess", "CardFinans", "Paraf", "Bankkart Combo"] as const
+const INSTALLMENTS: Array<{ n: number; rate: number }> = [
+  { n: 1, rate: 0 },
+  { n: 2, rate: 0 },
+  { n: 3, rate: 0 },
+  { n: 6, rate: 0.049 },
+  { n: 9, rate: 0.089 },
+  { n: 12, rate: 0.129 },
+]
 type Contact = { email: string; name: string; phone: string; address: string; city: string; district: string }
 
 /**
@@ -28,6 +42,9 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
   const [step, setStep] = useState<Step>(1)
   const [contact, setContact] = useState<Contact>({ email: "", name: "", phone: "", address: "", city: "", district: "" })
   const [shipping, setShipping] = useState<Shipping>("standard")
+  const [carrier, setCarrier] = useState<Carrier>("yurtici")
+  const [program, setProgram] = useState<string>(CARD_PROGRAMS[0])
+  const [inst, setInst] = useState(1)
   const [accepted, setAccepted] = useState({ preContract: false, distance: false })
   const [orderNo, setOrderNo] = useState<string | null>(null)
   const [paying, setPaying] = useState(false)
@@ -38,6 +55,7 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
         <p className="eyebrow text-ember">{t("done.eyebrow")}</p>
         <p className="mt-3 font-display text-4xl italic">{t("done.title")}</p>
         <p className="mt-4 leading-relaxed text-smoke">{t("done.body", { name: contact.name.split(" ")[0] ?? "", email: contact.email })}</p>
+        <p className="mt-2 text-sm text-smoke">{t("done.carrier", { carrier: CARRIER_NAMES[carrier] })}</p>
         <p className="mt-6 text-sm">
           {t("done.orderNo")} <span className="font-medium text-ember tabular-nums">{orderNo}</span>
         </p>
@@ -60,7 +78,9 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
   }
 
   const shippingCost = SHIPPING[shipping]
-  const total = Math.max(0, subtotal - d.amount) + shippingCost
+  const base = Math.max(0, subtotal - d.amount) + shippingCost
+  const rate = INSTALLMENTS.find((x) => x.n === inst)?.rate ?? 0
+  const total = Math.round(base * (1 + rate))
   const field = "mt-1 min-h-11 w-full rounded-[2px] border border-chalk/20 bg-carbon px-3 text-sm tracking-normal text-chalk normal-case"
 
   return (
@@ -138,6 +158,23 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
                 </label>
               ))}
             </fieldset>
+            <fieldset className="mt-6">
+              <legend className="text-xs font-medium tracking-[0.12em] text-smoke uppercase">{t("carrier.title")}</legend>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2" data-testid="carriers">
+                {CARRIERS.map((c) => (
+                  <label key={c} className={cn("flex cursor-pointer items-center gap-3 rounded-[4px] border p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ember", carrier === c ? "border-ember" : "border-chalk/20 hover:border-chalk/40")}>
+                    <input type="radio" name="carrier" value={c} checked={carrier === c} onChange={() => setCarrier(c)} className="sr-only" />
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-ember/60 font-display text-sm text-ember" aria-hidden="true">
+                      {CARRIER_NAMES[c].split(" ")[0]!.slice(0, 2)}
+                    </span>
+                    <span>
+                      <span className="block text-sm font-medium">{CARRIER_NAMES[c]}</span>
+                      <span className="block text-xs text-smoke">{t(`carrier.eta.${c}`)}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <p className="mt-4 text-sm text-smoke">{t("deliverTo", { name: contact.name, address: `${contact.address}, ${contact.district} / ${contact.city}` })}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => setStep(1)} className={buttonClass({ variant: "glass", size: "lg" })}>
@@ -176,6 +213,39 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
               </div>
               <p className="mt-3 text-xs leading-relaxed text-smoke">{t("card.note")}</p>
             </div>
+
+            <fieldset className="mt-6">
+              <legend className="text-xs font-medium tracking-[0.12em] text-smoke uppercase">{t("installment.program")}</legend>
+              <div className="mt-3 flex flex-wrap gap-2" data-testid="card-programs">
+                {CARD_PROGRAMS.map((pg) => (
+                  <label key={pg} className={cn("cursor-pointer rounded-[2px] border px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ember", program === pg ? "border-ember text-chalk" : "border-chalk/20 text-smoke hover:border-chalk/40")}>
+                    <input type="radio" name="program" value={pg} checked={program === pg} onChange={() => setProgram(pg)} className="sr-only" />
+                    {pg}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset className="mt-6">
+              <legend className="text-xs font-medium tracking-[0.12em] text-smoke uppercase">{t("installment.title", { program })}</legend>
+              <div className="mt-3 overflow-hidden rounded-[4px] border border-chalk/20" data-testid="installments">
+                {INSTALLMENTS.map((x) => {
+                  const tot = Math.round(base * (1 + x.rate))
+                  return (
+                    <label key={x.n} className={cn("flex cursor-pointer items-center justify-between gap-3 border-b border-chalk/10 px-4 py-3 text-sm last:border-b-0 has-[:focus-visible]:bg-chalk/5", inst === x.n && "bg-ember/10")}>
+                      <span className="flex items-center gap-3">
+                        <input type="radio" name="installment" value={x.n} checked={inst === x.n} onChange={() => setInst(x.n)} className="size-4 accent-[var(--color-ember)]" />
+                        {x.n === 1 ? t("installment.single") : t("installment.count", { n: x.n, monthly: money(Math.round(tot / x.n)) })}
+                      </span>
+                      <span className="text-right tabular-nums">
+                        {money(tot)}
+                        <span className="block text-xs text-smoke">{x.rate ? t("installment.interest", { rate: (x.rate * 100).toFixed(1) }) : t("installment.noInterest")}</span>
+                      </span>
+                    </label>
+                  )
+                })}
+              </div>
+              <p className="mt-2 text-xs text-smoke">{t("installment.note")}</p>
+            </fieldset>
 
             <div className="mt-6 space-y-3 text-sm">
               <label className="flex items-start gap-3">
@@ -218,6 +288,12 @@ export function StaticCheckoutView({ catalog }: { catalog: StaticCatalog }) {
 
       <aside className="glass h-fit space-y-6 rounded-[4px] p-6 lg:sticky lg:top-24">
         <OrderSummary lines={lines} catalog={catalog} shipping={shippingCost} discount={d.amount} showLines />
+        {inst > 1 ? (
+          <p className="-mt-3 flex justify-between text-sm text-smoke" data-testid="installment-line">
+            <span>{t("installment.summary", { n: inst, program })}</span>
+            <span className="tabular-nums text-chalk">{money(total)}</span>
+          </p>
+        ) : null}
         <DiscountBox d={d} />
         <p className="text-xs leading-relaxed text-smoke">{t("demoNote")}</p>
       </aside>

@@ -1129,12 +1129,10 @@
           e.preventDefault()
           closeMega()
           applyFilter(a.dataset.jump)
-          document
-            .getElementById("grid")
-            .scrollIntoView({
-              behavior: reduced ? "auto" : "smooth",
-              block: "start",
-            })
+          document.getElementById("grid").scrollIntoView({
+            behavior: reduced ? "auto" : "smooth",
+            block: "start",
+          })
         }),
       )
 

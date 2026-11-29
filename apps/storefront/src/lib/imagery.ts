@@ -71,6 +71,15 @@ export const PRODUCT_SHOTS = new Set([
   "pollux-derby",
   "iris-cirtli",
   "triton-cocuk-botu",
+  // DECISIONS #095: yeni 8 model (aynı şablon, Gemini ile)
+  "nyx-saten-stiletto",
+  "athena-pump",
+  "demeter-dolgu-topuk",
+  "atlas-kar-botu",
+  "hermes-yuruyus",
+  "pegasus-patika",
+  "poseidon-cift-toka",
+  "odysseus-brogue",
 ])
 
 /** Ürünün stüdyo görselinin yolu; yoksa null (çizim yedeğine düşülür) */
@@ -90,6 +99,7 @@ const COLOR_SLUG: Record<string, string> = {
   Kahverengi: "kahverengi",
   "Gece Mavisi": "gece-mavisi",
   Pembe: "pembe",
+  Haki: "haki",
 }
 
 /** Ürünlerin ikinci renk görselleri (DECISIONS #083) */
@@ -112,6 +122,14 @@ const COLOR_SHOTS: Record<string, string[]> = {
   "castor-loafer": ["Kahverengi"],
   "pollux-derby": ["Siyah"],
   "iris-cirtli": ["Pembe"],
+  "nyx-saten-stiletto": ["Gece Mavisi"],
+  "athena-pump": ["Siyah"],
+  "demeter-dolgu-topuk": ["Siyah"],
+  "atlas-kar-botu": ["Kahverengi"],
+  "hermes-yuruyus": ["Lacivert"],
+  "pegasus-patika": ["Haki"],
+  "poseidon-cift-toka": ["Siyah"],
+  "odysseus-brogue": ["Bordo"],
 }
 
 export type ProductGallery = {

@@ -15,4 +15,5 @@ export const COLOR_HEX: Record<string, string> = {
   Altın: "#c9a253",
   Gümüş: "#c4c7cc",
   Bej: "#d9c3a5",
+  Haki: "#6b6a45",
 }

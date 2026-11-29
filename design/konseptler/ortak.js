@@ -112,24 +112,22 @@
     ),
   )
 
-  gsap.utils
-    .toArray("[data-zoom]")
-    .forEach((el) =>
-      gsap.fromTo(
-        el,
-        { scale: 1.18 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el.parentElement,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
+  gsap.utils.toArray("[data-zoom]").forEach((el) =>
+    gsap.fromTo(
+      el,
+      { scale: 1.18 },
+      {
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el.parentElement,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         },
-      ),
-    )
+      },
+    ),
+  )
 
   // Sayfaya özel hareketler
   window.ARION_MOTION = { gsap, ScrollTrigger, lenis }

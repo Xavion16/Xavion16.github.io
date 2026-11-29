@@ -5,6 +5,8 @@ import { notFound } from "next/navigation"
 import { ShoeDrawing } from "@/components/illustrations/shoe-drawings"
 import { ProductExperience } from "@/components/product/product-experience"
 import { ProductReviews } from "@/components/product/product-reviews"
+import { MobileBuyBar } from "@/components/product/mobile-buy-bar"
+import { FavoriteButton } from "@/components/shop/favorite-button"
 import { Price } from "@/components/shop/price"
 import { ProductCard } from "@/components/shop/product-card"
 import { type PickerVariant } from "@/components/shop/variant-picker"
@@ -163,7 +165,14 @@ export default async function ProductPage({ params }: Props) {
               </p>
             ) : null}
             {locale === "tr" && product.subtitle ? <p className="mt-2 text-lg text-smoke">{product.subtitle}</p> : null}
-            <Price amount={amount} reference={cheapest} size="lg" className="mt-6" />
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <Price amount={amount} reference={cheapest} size="lg" />
+              <FavoriteButton
+                withLabel
+                item={{ handle: product.handle, title: productTitle(product, locale), image: gallery?.main ?? null, price: amount }}
+                className="rounded-[2px] border border-chalk/20 px-3"
+              />
+            </div>
             <p className="mt-5 leading-relaxed text-smoke">{productDescription(product, locale)}</p>
           </>
         }
@@ -171,6 +180,14 @@ export default async function ProductPage({ params }: Props) {
           <ul className="mt-6 space-y-2 text-sm text-smoke">
             {tech?.is_made_to_order && tech.lead_time_days ? (
               <li className="font-semibold text-white">{t("madeToOrder", { days: tech.lead_time_days })}</li>
+            ) : null}
+            {last?.notes ? (
+              <li className="rounded-[2px] border border-ember/40 px-3 py-2 text-chalk" data-testid="fit-hint">
+                <span className="font-semibold text-ember">{tp("fitHint")}</span> {last.notes}{" "}
+                <Link href="/ayak-ikizi" className="underline underline-offset-4">
+                  {tp("fitHintCta")}
+                </Link>
+              </li>
             ) : null}
             <li>{t("returns")}</li>
             <li>{t("shippingInfo")}</li>
@@ -443,6 +460,8 @@ export default async function ProductPage({ params }: Props) {
           ) : null}
         </div>
       </section>
+
+      <MobileBuyBar name={productTitle(product, locale)} priceLabel={priceLabel} />
 
       {/* Yorumlar (DECISIONS #093) */}
       <section id="yorumlar" aria-labelledby="yorumlar-baslik" className="scroll-mt-36 mx-auto max-w-[1440px] px-4 py-20 sm:px-8">

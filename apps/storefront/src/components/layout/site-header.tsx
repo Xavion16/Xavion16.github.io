@@ -1,7 +1,11 @@
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 import { Logo } from "@/components/brand/logo"
 import { Link } from "@/i18n/navigation"
 import { cartItemCount, getCart } from "@/lib/medusa/cart"
+import { listProducts, minPrice, productTitle } from "@/lib/medusa/catalog"
+import { productShot } from "@/lib/imagery"
+import type { Locale } from "@/i18n/routing"
+import { HeaderTools, type IndexItem } from "./header-tools"
 import { getCustomer } from "@/lib/medusa/customer"
 import { LanguageSwitcher } from "./language-switcher"
 import { MainNav } from "./main-nav"
@@ -11,6 +15,17 @@ export async function SiteHeader() {
   const t = await getTranslations()
   const [cart, customer] = await Promise.all([getCart(), getCustomer()])
   const count = cartItemCount(cart)
+  const locale = (await getLocale()) as Locale
+  // Arama ve sepet çekmecesi için küçük ürün dizini (DECISIONS #096)
+  const index: IndexItem[] = (await listProducts({ limit: 100 }).catch(() => [])).map((p) => ({
+    handle: p.handle,
+    title: productTitle(p, locale),
+    category: p.categories?.[0]?.handle ?? "",
+    categoryName: p.categories?.[0]?.name ?? "",
+    image: productShot(p.handle),
+    price: minPrice(p),
+    variants: (p.variants ?? []).map((v) => v.id),
+  }))
 
   return (
     <>
@@ -37,6 +52,7 @@ export async function SiteHeader() {
           <MainNav />
           <div className="flex items-center gap-1 sm:gap-2">
             <LanguageSwitcher className="hidden lg:block" />
+            <HeaderTools index={index} />
             <Link
               href={customer ? "/hesabim" : "/hesabim/giris"}
               aria-label={t("shop.nav.account")}

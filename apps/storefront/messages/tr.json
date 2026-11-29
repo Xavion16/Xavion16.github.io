@@ -605,9 +605,14 @@
         "lifetimeBody": "Her çift bir pasaportla gelir: kalıp, malzeme, usta ve tamir geçmişi. Taban aşındığında yeniden tabanlarız; ömrü bittiğinde geri alıp yeniden kazandırırız.",
         "repairability": "Tamir edilebilirlik",
         "passportSample": "Örnek pasaportu gör",
-        "lifetimePlan": "Ömür Planı"
+        "lifetimePlan": "Ömür Planı",
+        "fitHint": "Kalıp ipucu:",
+        "fitHintCta": "Ayak İkizi ile numaranı bul"
       },
-      "chooseSize": "Numara seç"
+      "chooseSize": "Numara seç",
+      "mobileBar": {
+        "cta": "Numara seç"
+      }
     },
     "cart": {
       "title": "Sepet",
@@ -838,7 +843,27 @@
         "title": "Teşekkürler.",
         "body": "{name}, demo siparişin tamamlandı. Gerçek bir sitede onay e-postası {email} adresine giderdi; bu bir ödev sitesi olduğu için ödeme alınmadı ve e-posta gönderilmedi.",
         "orderNo": "Sipariş numarası:",
-        "continue": "Alışverişe devam et"
+        "continue": "Alışverişe devam et",
+        "carrier": "Kargon {carrier} ile yola çıkacak (demo)."
+      },
+      "carrier": {
+        "title": "Kargo firması",
+        "eta": {
+          "yurtici": "1–3 iş günü",
+          "aras": "1–3 iş günü",
+          "mng": "2–4 iş günü",
+          "ptt": "2–5 iş günü"
+        }
+      },
+      "installment": {
+        "program": "Kartının programı",
+        "title": "{program} ile taksit seçenekleri",
+        "single": "Tek çekim",
+        "count": "{n} taksit × {monthly}",
+        "noInterest": "Vade farksız",
+        "interest": "%{rate} vade farkı",
+        "summary": "{n} taksit · {program}",
+        "note": "Demo: oranlar örnektir; kart bilgisi alınmaz, ödeme gerçekleşmez."
       }
     },
     "reviews": {
@@ -1001,6 +1026,95 @@
       "sample": "Örnek",
       "samplesNote": "Demo: \"Örnek\" etiketli yorumlar sitenin nasıl görüneceğini göstermek için yazılmıştır, gerçek müşteri yorumu değildir.",
       "countWithSamples": "{count, plural, other {# yorum}} · {samples} örnek"
+    },
+    "scenes": {
+      "note": "Sahne bir canlandırmadır; değerler demo iç test sonuçlarıdır.",
+      "topuklu": {
+        "label": "Topuk dayanıklılığı sahnesi",
+        "chapters": [
+          {
+            "eyebrow": "Topuk testi · 01",
+            "title": "Yük geliyor.",
+            "body": "Her topuğa yandan ve üstten yük bindiririz; ince bir stiletto bile gün boyu taşıdığı ağırlığı hissetmemeli."
+          },
+          {
+            "eyebrow": "Topuk testi · 02",
+            "title": "Eğilmez, sallanmaz.",
+            "body": "Çelik şank ve ağırlık merkeziyle hizalanmış topuk ekseni; yük altında kalıcı açılma 1 mm altında kalır."
+          },
+          {
+            "eyebrow": "Topuk testi · 03",
+            "title": "Ve hiçbir şey olmamış gibi.",
+            "body": "Yük kalkar, topuk ilk günkü çizgisinde durur. Ucu aşınırsa değiştiririz; topuğun kendisi seninle kalır."
+          }
+        ]
+      },
+      "kislik-bot": {
+        "label": "Su geçirmezlik sahnesi",
+        "chapters": [
+          {
+            "eyebrow": "Su testi · 01",
+            "title": "Kuru başlar.",
+            "body": "Saya su itici deri, içinde su geçirmez membran. Dikiş hatları içeriden bantlanır."
+          },
+          {
+            "eyebrow": "Su testi · 02",
+            "title": "Su çarpar.",
+            "body": "Ayakkabıyı sığ suda esnetirken içeri su geçene kadar süre tutarız: modele göre 2 ile 8 saat."
+          },
+          {
+            "eyebrow": "Su testi · 03",
+            "title": "İçeride hâlâ kuru.",
+            "body": "Su boncuklanır, akar gider. Termal astar ve derin diş taban ıslak zeminde de sıcak ve sabit tutar."
+          }
+        ]
+      },
+      "klasik": {
+        "label": "El işçiliği sahnesi",
+        "chapters": [
+          {
+            "eyebrow": "Atölye · 01",
+            "title": "Parça parça.",
+            "body": "Bir klasik ayakkabı onlarca parçadan oluşur: saya, astar, welt, ara taban, topuk katları."
+          },
+          {
+            "eyebrow": "Atölye · 02",
+            "title": "Dikişle birleşir.",
+            "body": "Goodyear welt dikişiyle saya tabana bağlanır; pençe defalarca sökülüp yenilenebilir."
+          },
+          {
+            "eyebrow": "Atölye · 03",
+            "title": "Bir ömürlük.",
+            "body": "Bitmiş çift cilalanır ve pasaportuyla gelir. Aşındıkça yeniden tabanlarız."
+          }
+        ]
+      }
+    },
+    "favorites": {
+      "title": "Favoriler",
+      "lead": "Beğendiğin modeller burada; liste yalnızca bu tarayıcıda saklanır.",
+      "add": "{name} favorilere ekle",
+      "remove": "{name} favorilerden çıkar",
+      "save": "Favorilere ekle",
+      "saved": "Favorilerde",
+      "linkCount": "Favoriler ({count})",
+      "empty": "Henüz favorin yok.",
+      "emptyCta": "Koleksiyona göz at"
+    },
+    "search": {
+      "open": "Ara",
+      "title": "Ürün ara",
+      "placeholder": "Model, kategori… örn. stiletto, bot",
+      "close": "Kapat",
+      "none": "“{q}” için sonuç yok.",
+      "hint": "Model adı ya da kategori yazmaya başla."
+    },
+    "drawer": {
+      "title": "Sepete eklendi",
+      "close": "Kapat",
+      "checkout": "Ödemeye geç",
+      "cart": "Sepete git",
+      "pairs": "Bununla iyi gider"
     }
   },
   "cookies": {

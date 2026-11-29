@@ -605,9 +605,14 @@
         "lifetimeBody": "Every pair comes with a passport: last, materials, maker and repair history. When the sole wears we resole it; at the end of its life we take it back and give it a second life.",
         "repairability": "Repairability",
         "passportSample": "See a sample passport",
-        "lifetimePlan": "Lifetime Plan"
+        "lifetimePlan": "Lifetime Plan",
+        "fitHint": "Fit tip:",
+        "fitHintCta": "Find your size with Foot Twin"
       },
-      "chooseSize": "Choose size"
+      "chooseSize": "Choose size",
+      "mobileBar": {
+        "cta": "Choose size"
+      }
     },
     "cart": {
       "title": "Cart",
@@ -838,7 +843,27 @@
         "title": "Thank you.",
         "body": "{name}, your demo order is complete. On a real site a confirmation would go to {email}; as this is a coursework site, no payment was taken and no email was sent.",
         "orderNo": "Order number:",
-        "continue": "Continue shopping"
+        "continue": "Continue shopping",
+        "carrier": "Your parcel will ship with {carrier} (demo)."
+      },
+      "carrier": {
+        "title": "Carrier",
+        "eta": {
+          "yurtici": "1–3 business days",
+          "aras": "1–3 business days",
+          "mng": "2–4 business days",
+          "ptt": "2–5 business days"
+        }
+      },
+      "installment": {
+        "program": "Your card programme",
+        "title": "Instalment options with {program}",
+        "single": "Single payment",
+        "count": "{n} instalments × {monthly}",
+        "noInterest": "No interest",
+        "interest": "{rate}% interest",
+        "summary": "{n} instalments · {program}",
+        "note": "Demo: rates are examples; no card details are taken and no payment is made."
       }
     },
     "reviews": {
@@ -1001,6 +1026,95 @@
       "sample": "Sample",
       "samplesNote": "Demo: reviews tagged \"Sample\" were written to show how the page will look; they are not real customer reviews.",
       "countWithSamples": "{count, plural, one {# review} other {# reviews}} · {samples} sample"
+    },
+    "scenes": {
+      "note": "The scene is an illustration; values are demo in-house test results.",
+      "topuklu": {
+        "label": "Heel durability scene",
+        "chapters": [
+          {
+            "eyebrow": "Heel test · 01",
+            "title": "Here comes the load.",
+            "body": "We load every heel from the side and from above; even a slim stiletto should not feel the weight it carries all day."
+          },
+          {
+            "eyebrow": "Heel test · 02",
+            "title": "No bend, no wobble.",
+            "body": "A steel shank and a heel axis aligned with the centre of mass keep permanent deflection under 1 mm."
+          },
+          {
+            "eyebrow": "Heel test · 03",
+            "title": "As if nothing happened.",
+            "body": "The load lifts and the heel stands on its first-day line. If the tip wears, we replace it; the heel stays with you."
+          }
+        ]
+      },
+      "kislik-bot": {
+        "label": "Waterproofing scene",
+        "chapters": [
+          {
+            "eyebrow": "Water test · 01",
+            "title": "It starts dry.",
+            "body": "A water-repellent leather upper with a waterproof membrane inside; seams are taped from within."
+          },
+          {
+            "eyebrow": "Water test · 02",
+            "title": "Water hits.",
+            "body": "We flex the boot in shallow water and time how long until water gets in: 2 to 8 hours depending on the model."
+          },
+          {
+            "eyebrow": "Water test · 03",
+            "title": "Still dry inside.",
+            "body": "Water beads and rolls away. A thermal lining and deep lugs keep you warm and steady on wet ground."
+          }
+        ]
+      },
+      "klasik": {
+        "label": "Craftsmanship scene",
+        "chapters": [
+          {
+            "eyebrow": "Workshop · 01",
+            "title": "Piece by piece.",
+            "body": "A classic shoe is made of dozens of parts: upper, lining, welt, midsole, heel stack."
+          },
+          {
+            "eyebrow": "Workshop · 02",
+            "title": "Joined by stitch.",
+            "body": "A Goodyear welt stitch binds upper to sole; the sole can be removed and renewed again and again."
+          },
+          {
+            "eyebrow": "Workshop · 03",
+            "title": "Made for a lifetime.",
+            "body": "The finished pair is polished and comes with its passport. As it wears, we resole it."
+          }
+        ]
+      }
+    },
+    "favorites": {
+      "title": "Favourites",
+      "lead": "Models you like live here; the list is stored only in this browser.",
+      "add": "Add {name} to favourites",
+      "remove": "Remove {name} from favourites",
+      "save": "Add to favourites",
+      "saved": "In favourites",
+      "linkCount": "Favourites ({count})",
+      "empty": "No favourites yet.",
+      "emptyCta": "Browse the collection"
+    },
+    "search": {
+      "open": "Search",
+      "title": "Search products",
+      "placeholder": "Model, category… e.g. stiletto, boot",
+      "close": "Close",
+      "none": "No results for “{q}”.",
+      "hint": "Start typing a model name or category."
+    },
+    "drawer": {
+      "title": "Added to bag",
+      "close": "Close",
+      "checkout": "Checkout",
+      "cart": "View bag",
+      "pairs": "Pairs well with"
     }
   },
   "cookies": {
