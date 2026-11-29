@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 export type SceneChapter = { eyebrow: string; title: string; body: string }
 
 /**
- * Kaydırmaya bağlı kategori sahnesi (DECISIONS #095). Aynı kamera açısıyla üretilmiş kareler
+ * Kaydırmaya bağlı kategori sahnesi (DECISIONS #097). Aynı kamera açısıyla üretilmiş kareler
  * sayfa kaydırıldıkça birbirine geçer; her kareye bir anlatım bölümü eşlik eder.
  * prefers-reduced-motion: hareket yok, son kare ve tüm metin sabit gösterilir.
  */

@@ -149,7 +149,7 @@ const nextEnvBackup = existsSync(NEXT_ENV) ? readFileSync(NEXT_ENV, "utf8") : nu
 
 try {
   prepare()
-  // Kayıtta eski fetch önbelleği yeni backend verisini gölgelemesin (DECISIONS #095)
+  // Kayıtta eski fetch önbelleği yeni backend verisini gölgelemesin (DECISIONS #097)
   if (RECORD) rmSync(path.join(ROOT, ".next", "cache", "fetch-cache"), { recursive: true, force: true })
   const env = { ...process.env, NEXT_PUBLIC_ARION_STATIC: "1", ...(RECORD ? { ARION_SNAPSHOT: "record" } : {}) }
   rmSync(path.join(ROOT, ".next-static"), { recursive: true, force: true })

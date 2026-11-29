@@ -11,7 +11,7 @@ import { localizedAlternates } from "@/lib/metadata"
 
 type Props = PageProps<"/[locale]/koleksiyon/[kategori]">
 
-/** Kategori → kaydırma sahnesi kareleri (DECISIONS #095) */
+/** Kategori → kaydırma sahnesi kareleri (DECISIONS #097) */
 const SCENES: Record<string, { key: "topuklu" | "kislik-bot" | "klasik"; frames: string[] }> = {
   topuklu: { key: "topuklu", frames: [1, 2, 3, 4].map((i) => `/scenes/scene-topuklu-${i}.webp`) },
   "kislik-bot": { key: "kislik-bot", frames: [1, 2, 3].map((i) => `/scenes/scene-kislik-bot-${i}.webp`) },

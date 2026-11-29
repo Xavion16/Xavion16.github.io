@@ -1,0 +1,101 @@
+"use client"
+
+import Image from "next/image"
+import { useEffect, useRef, useState } from "react"
+
+/**
+ * Açılış (DECISIONS #099): altın ARION yazısı; kaydırdıkça harfler pencereye dönüşüp büyür
+ * ve içindeki ayakkabı tüm ekranı kaplar, sonra site devam eder.
+ * prefers-reduced-motion: hareket yok, yazı ve görsel sabit.
+ */
+export function IntroReveal({ image, tagline, scrollHint, label }: { image: string; tagline: string; scrollHint: string; label: string }) {
+  const ref = useRef<HTMLElement>(null)
+  const [p, setP] = useState(0)
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const syncMotion = () => setReduced(mq.matches)
+    syncMotion()
+    mq.addEventListener("change", syncMotion)
+    const onScroll = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const total = r.height - window.innerHeight
+      setP(total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0)
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      mq.removeEventListener("change", syncMotion)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
+
+  const smooth = (a: number, b: number, x: number) => {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+  }
+  // 0 → 0.15: altın yazı; 0.1 → 0.7: harfler pencere olur ve büyür; 0.45 → 0.75: örtü kalkar; 0.75 → 1: slogan
+  const scale = 1 + Math.pow(smooth(0.1, 0.75, p), 2.2) * 36
+  const goldOpacity = reduced ? 1 : 1 - smooth(0.02, 0.18, p)
+  const veilOpacity = reduced ? 0.55 : 1 - smooth(0.45, 0.78, p)
+  const imageScale = reduced ? 1 : 1.18 - smooth(0.1, 0.9, p) * 0.18
+  const taglineOpacity = reduced ? 1 : smooth(0.72, 0.9, p)
+
+  const word = (fill: string) => (
+    <text
+      x="50%"
+      y="50%"
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill={fill}
+      style={{ fontFamily: "var(--font-display)", fontSize: "min(24vw, 38vh)", letterSpacing: "0.06em" }}
+    >
+      ARION
+    </text>
+  )
+
+  return (
+    <section ref={ref} aria-label={label} className="relative -mt-[76px]" style={{ height: reduced ? "100svh" : "260svh" }} data-testid="intro-reveal">
+      <div className="sticky top-0 h-svh overflow-hidden bg-void">
+        <div className="absolute inset-0" style={{ transform: `scale(${imageScale})` }} aria-hidden="true">
+          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-[68%_60%]" />
+        </div>
+
+        <svg className="absolute inset-0 size-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="arion-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#f1dc9a" />
+              <stop offset="45%" stopColor="#c9a253" />
+              <stop offset="100%" stopColor="#7a5a1c" />
+            </linearGradient>
+            <mask id="arion-window">
+              <rect width="100%" height="100%" fill="white" />
+              <g style={{ transformBox: "view-box", transformOrigin: "50% 50%", transform: `scale(${scale})` }}>{word("black")}</g>
+            </mask>
+          </defs>
+          {/* Sıcak siyah örtü: harfler pencere olur */}
+          <rect width="100%" height="100%" fill="#0a0908" mask="url(#arion-window)" style={{ opacity: veilOpacity }} />
+          {/* Başlangıçta altın yazı */}
+          <g style={{ transformBox: "view-box", transformOrigin: "50% 50%", transform: `scale(${scale})`, opacity: goldOpacity }}>{word("url(#arion-gold)")}</g>
+        </svg>
+
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-[12vh] text-center" style={{ opacity: taglineOpacity }}>
+          <p className="font-display text-4xl text-chalk italic sm:text-6xl">{tagline}</p>
+        </div>
+
+        {!reduced ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-2 text-xs tracking-[0.3em] text-chalk/70 uppercase" style={{ opacity: 1 - smooth(0, 0.08, p) }}>
+            <span>{scrollHint}</span>
+            <span className="h-10 w-px animate-pulse bg-ember" aria-hidden="true" />
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}

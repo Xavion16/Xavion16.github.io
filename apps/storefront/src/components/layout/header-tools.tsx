@@ -22,7 +22,7 @@ function useMoney() {
   return (n: number) => new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-GB", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }).format(n)
 }
 
-/** Üst çubuk araçları (DECISIONS #096): arama, favoriler sayacı ve sepete ekleme çekmecesi */
+/** Üst çubuk araçları (DECISIONS #098): arama, favoriler sayacı ve sepete ekleme çekmecesi */
 export function HeaderTools({ index }: { index: IndexItem[] }) {
   return (
     <>

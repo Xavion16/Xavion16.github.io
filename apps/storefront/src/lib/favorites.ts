@@ -1,4 +1,4 @@
-/** Favoriler (DECISIONS #096): yalnızca tarayıcıda saklanır, hesaba bağlı değildir. */
+/** Favoriler (DECISIONS #098): yalnızca tarayıcıda saklanır, hesaba bağlı değildir. */
 export type FavoriteItem = { handle: string; title: string; image: string | null; price: number | null }
 export const FAVORITES_KEY = "arion-favorites"
 export const FAVORITES_EVENT = "arion-favorites-change"

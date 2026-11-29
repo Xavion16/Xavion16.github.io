@@ -71,7 +71,7 @@ export const PRODUCT_SHOTS = new Set([
   "pollux-derby",
   "iris-cirtli",
   "triton-cocuk-botu",
-  // DECISIONS #095: yeni 8 model (aynı şablon, Gemini ile)
+  // DECISIONS #097: yeni 8 model (aynı şablon, Gemini ile)
   "nyx-saten-stiletto",
   "athena-pump",
   "demeter-dolgu-topuk",

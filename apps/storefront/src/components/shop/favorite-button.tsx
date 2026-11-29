@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { FAVORITES_EVENT, readFavorites, toggleFavorite, type FavoriteItem } from "@/lib/favorites"
 import { cn } from "@/lib/utils"
 
-/** Kalp düğmesi: ürünü favorilere ekler / çıkarır (DECISIONS #096) */
+/** Kalp düğmesi: ürünü favorilere ekler / çıkarır (DECISIONS #098) */
 export function FavoriteButton({ item, className, withLabel = false }: { item: FavoriteItem; className?: string; withLabel?: boolean }) {
   const t = useTranslations("shop.favorites")
   const [on, setOn] = useState(false)

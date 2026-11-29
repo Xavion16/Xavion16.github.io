@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl"
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 import Image from "next/image"
+import { IntroReveal } from "@/components/home/intro-reveal"
 import { SplitHero } from "@/components/home/split-hero"
 import { ProductCard } from "@/components/shop/product-card"
 import { ScoreDial } from "@/components/fit/score-dial"
@@ -96,6 +97,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      {/* ── Giriş: altın ARION yazısı kaydırdıkça ayakkabıya açılır (DECISIONS #099) ── */}
+      <IntroReveal image="/scenes/scene-topuklu-4.webp" tagline={tk("intro.tagline")} scrollHint={tk("intro.scroll")} label={tk("intro.label")} />
+
       {/* ── Açılış: Kadın | Erkek (üzerine gelinen taraf büyür, DECISIONS #078) ── */}
       <SplitHero
         title={tk("split.title")}

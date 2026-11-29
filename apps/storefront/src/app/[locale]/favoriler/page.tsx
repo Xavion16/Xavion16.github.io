@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: t("title"), robots: { index: false, follow: false } }
 }
 
-/** Favoriler sayfası (DECISIONS #096): liste tarayıcıda saklanır. */
+/** Favoriler sayfası (DECISIONS #098): liste tarayıcıda saklanır. */
 export default async function FavoritesPage({ params }: Props) {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()

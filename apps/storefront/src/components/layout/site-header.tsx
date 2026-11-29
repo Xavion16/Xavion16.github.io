@@ -16,7 +16,7 @@ export async function SiteHeader() {
   const [cart, customer] = await Promise.all([getCart(), getCustomer()])
   const count = cartItemCount(cart)
   const locale = (await getLocale()) as Locale
-  // Arama ve sepet çekmecesi için küçük ürün dizini (DECISIONS #096)
+  // Arama ve sepet çekmecesi için küçük ürün dizini (DECISIONS #098)
   const index: IndexItem[] = (await listProducts({ limit: 100 }).catch(() => [])).map((p) => ({
     handle: p.handle,
     title: productTitle(p, locale),

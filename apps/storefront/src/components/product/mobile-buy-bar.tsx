@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { cn } from "@/lib/utils"
 
-/** Mobilde aşağı kaydırınca alttan çıkan ürün çubuğu (DECISIONS #096): fiyat + numara seçimine dönüş */
+/** Mobilde aşağı kaydırınca alttan çıkan ürün çubuğu (DECISIONS #098): fiyat + numara seçimine dönüş */
 export function MobileBuyBar({ name, priceLabel }: { name: string; priceLabel: string | null }) {
   const t = useTranslations("shop.product.mobileBar")
   const [show, setShow] = useState(false)
