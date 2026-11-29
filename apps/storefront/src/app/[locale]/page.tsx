@@ -97,8 +97,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* ── Giriş: altın ARION yazısı kaydırdıkça ayakkabıya açılır (DECISIONS #099) ── */}
-      <IntroReveal image="/scenes/scene-topuklu-4.webp" tagline={tk("intro.tagline")} scrollHint={tk("intro.scroll")} label={tk("intro.label")} />
+      {/* ── Giriş: altın ARION yazısı kaydırdıkça dörtnala koşan ARION atına açılır (DECISIONS #099) ── */}
+      <IntroReveal
+        image="/scenes/intro-horse-3.webp"
+        frames={[1, 2, 3, 4].map((i) => `/scenes/intro-horse-${i}.webp`)} tagline={tk("intro.tagline")} scrollHint={tk("intro.scroll")} label={tk("intro.label")} />
 
       {/* ── Açılış: Kadın | Erkek (üzerine gelinen taraf büyür, DECISIONS #078) ── */}
       <SplitHero
